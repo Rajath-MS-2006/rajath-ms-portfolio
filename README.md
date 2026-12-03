@@ -1,5 +1,7 @@
 # Rajath M S · Portfolio
 
+**Live: [rajath-ms-portfolio.vercel.app](https://rajath-ms-portfolio.vercel.app/)**
+
 My personal portfolio: AI/ML engineering student at RV University, Bengaluru, building LLM-powered Python backends and conversational apps.
 
 ## What's inside
@@ -17,14 +19,8 @@ My personal portfolio: AI/ML engineering student at RV University, Bengaluru, bu
 | CryptoTrack | – | [CryptoTrack](https://github.com/Rajath-MS-2006/CryptoTrack) |
 | InsuMap for Android | – | [InsuMap](https://github.com/Rajath-MS-2006/InsuMap) |
 
-## Run it locally
-Open `index.html` in a browser, or serve the folder:
-```bash
-python -m http.server 8080
-```
-
-## Deploy
-Hosted on Vercel straight from this repository. There's no build command; Vercel serves the static files, and every push to `main` redeploys.
+## Deployment
+Deployed on Vercel at [rajath-ms-portfolio.vercel.app](https://rajath-ms-portfolio.vercel.app/), straight from this repository. There's no build step: Vercel serves the static files, and every push to `main` redeploys the site automatically.
 
 ## Contact
 - Email: rajathms12@gmail.com
