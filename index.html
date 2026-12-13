@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* One layout for both themes: light = white + purple, dark = near-black + green.
+/* One layout for both themes (the dark "Codespot" style): light = white + purple, dark = near-black + green.
    Only colour variables change between themes; content, fonts and shapes are shared. */
-:root{--glow:linear-gradient(160deg,#f3d6fb 0%,#fbeaff 40%,#fff 62%,#e0fbef 100%);--glow-m:linear-gradient(180deg,#fff 0%,#fff 30%,#f8e6ff 65%,#e6fbf1 100%);--soft-on-acc:#efe2ff;--bg:#fff;--ink:#1b1b1f;--soft:#4b4b55;--acc:#8a17f5;--acc-ink:#fff;--tile:#f4ebff;--card:#fff;--line:#ece6f5;--mark:#ffcfd6;--radius:6px;--font:"Work Sans",system-ui,sans-serif;--shadow:0 18px 50px rgba(60,20,110,.12)}
-:root[data-theme=dark]{--bg:#060806;--ink:#f1f4f1;--soft:#a3aba3;--acc:#43b649;--acc-ink:#04130a;--tile:#0e130e;--card:#0c110c;--line:#1d271d;--mark:#1d4f21;--shadow:none;--glow:linear-gradient(160deg,#123a16 0%,#0b1f0d 40%,#060806 62%,#0c2a1d 100%);--glow-m:linear-gradient(180deg,#060806 0%,#060806 30%,#0e2a12 65%,#0b231a 100%);--soft-on-acc:#0d3a12;color-scheme:dark}
+:root{--gl:138,23,245;--navon:#efe4fc;--soft-on-acc:#efe2ff;--bg:#fff;--ink:#1b1b1f;--soft:#4b4b55;--acc:#8a17f5;--acc-ink:#fff;--tile:#f4ebff;--card:#fff;--line:#ece6f5;--mark:#ffcfd6;--radius:8px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--shadow:0 18px 50px rgba(60,20,110,.12)}
+:root[data-theme=dark]{--bg:#060806;--ink:#f1f4f1;--soft:#a3aba3;--acc:#43b649;--acc-ink:#04130a;--tile:#0e130e;--card:#0c110c;--line:#1d271d;--mark:#1d4f21;--shadow:none;--gl:67,182,73;--navon:#1a221a;--soft-on-acc:#0d3a12;color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -41,28 +41,27 @@ p{margin:0}
 /* header */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
 .bar{display:flex;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:24px;margin-right:auto}
-.logo i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-style:normal;font-size:20px;font-weight:600}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px;margin-right:auto}
+.logo i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-style:normal;font-size:15px;font-weight:600}
 .logo i{position:relative;overflow:hidden;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 .logo i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .nav{display:flex;flex-wrap:wrap;gap:4px}
-.nav a{text-decoration:none;font-weight:500;padding:10px 18px;border-radius:var(--radius)}
-.nav a.on{background:var(--acc);color:var(--acc-ink)}
+.nav a{text-decoration:none;font-weight:500;border-radius:var(--radius);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:8px 14px}
+.nav a.on{background:var(--navon);color:var(--ink)}
 .tgl{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .tgl svg{width:20px;height:20px}
 
 /* hero */
 .hero{position:relative;padding-top:clamp(28px,5vw,64px)}
 .glow{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.glow{left:52%;background:var(--glow);clip-path:polygon(0 0,100% 0,100% 100%,22% 100%)}
+.glow{background:radial-gradient(60% 50% at 85% 10%,rgba(var(--gl),.16),transparent 70%),radial-gradient(40% 40% at 0% 30%,rgba(var(--gl),.08),transparent 70%)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:center}
 .lede{font-size:18px;margin-top:22px;max-width:36em;color:var(--soft)}
-.lede{color:var(--ink)}
-mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+mark{background:none;color:var(--acc);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center}
 .trust{display:flex;align-items:center;gap:12px;margin-top:36px;font-size:13px}
 .trust .dots{display:flex}
-.trust .dots span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:700;background:#1a221a;color:var(--acc)}
+.trust .dots span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--navon);color:var(--acc)}
 .trust .dots span:first-child{margin-left:0}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:clamp(40px,8vw,110px)}
 .tiles div{background:var(--tile);padding:22px 12px;text-align:center}
@@ -80,7 +79,6 @@ mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit;t
 :root[data-theme=dark] .side{--g1a:#8ef08f;--g1b:#145c19;--g2a:#5fd664;--g2b:#0b3a10}
 .dcard{background:var(--card);border-radius:14px;padding:22px;text-align:center;display:grid;align-content:center;gap:4px;box-shadow:var(--shadow)}
 :root[data-theme=dark] .dcard{background:linear-gradient(180deg,#0f170f,#080c08);border:1px solid var(--line)}
-:root .dcard.small{background:var(--acc);color:var(--acc-ink);border:0}
 .dcard b{font-size:clamp(30px,3.6vw,40px);font-weight:700;line-height:1.1}
 /* peelable card stack */
 .peel{grid-row:span 2;position:relative;min-height:340px;cursor:grab;touch-action:pan-y;outline:none;--pcbg:#fff;--pcline:#efe6fa;--curl:#e6d2ff}
@@ -117,13 +115,11 @@ mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit;t
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 :root[data-theme=light] .card{border-color:transparent}
-.ico{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--tile);color:var(--acc)}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}
 .ico svg{width:22px;height:22px}
 .big{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end;text-align:center;align-items:center;box-shadow:var(--shadow)}
-.big{background:var(--acc);color:var(--acc-ink);border:0}
-.big .soft{color:var(--soft-on-acc)}
-.big .btn{background:var(--bg);color:var(--acc);box-shadow:none}
-.big svg{width:min(100%,230px);color:var(--acc-ink)}
+.big{background:radial-gradient(80% 60% at 50% 15%,rgba(var(--gl),.22),transparent 70%),var(--card)}
+.big svg{width:min(100%,230px);color:var(--acc)}
 
 /* projects */
 .phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:end;margin-bottom:34px}
@@ -152,16 +148,16 @@ mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit;t
 .hob p{background:var(--tile);border-radius:10px;padding:16px 18px}
 
 /* contact */
-.contact{background:var(--tile);border-radius:18px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact{background:radial-gradient(70% 90% at 100% 0%,rgba(var(--gl),.18),transparent 70%),var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .clinks{display:grid;gap:4px}
 .clinks a{display:flex;justify-content:space-between;gap:14px;text-decoration:none;font-weight:600;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .clinks a span{color:var(--soft);font-weight:400;overflow-wrap:anywhere;text-align:right}
 .clinks a:hover{color:var(--acc)}
 footer{padding-block:28px;font-size:14px;color:var(--soft)}
 
-@media(max-width:900px){.photo{max-height:440px}.hgrid,.feat,.phead,.about,.contact{grid-template-columns:minmax(0,1fr)}.impact{grid-template-columns:repeat(3,minmax(0,1fr))}.impact>div:first-child{grid-column:1/-1}.cards3{grid-template-columns:minmax(0,1fr)}.proj,.xp{grid-template-columns:minmax(0,1fr)}.glow{left:0;clip-path:none;background:var(--glow-m)}}
+@media(max-width:900px){.photo{max-height:440px}.hgrid,.feat,.phead,.about,.contact{grid-template-columns:minmax(0,1fr)}.impact{grid-template-columns:repeat(3,minmax(0,1fr))}.impact>div:first-child{grid-column:1/-1}.cards3{grid-template-columns:minmax(0,1fr)}.proj,.xp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.nav{order:3;width:100%;justify-content:space-between;gap:2px}.nav a{flex:none;padding:8px 12px}.bar{padding-block:10px}}
-@media(max-width:640px){.bar{gap:8px}.bar>.logo{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctas{flex-wrap:nowrap;gap:10px}.ctas .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 14px;font-size:15px}.ctas .btn.ghost{padding:0 6px}.bar>.tgl,.bar>.btn{flex:none}.logo{font-size:19px;gap:10px}.logo i{width:40px;height:40px;font-size:16px}.bar>.btn{min-height:42px;padding:0 16px}.tgl{width:42px;height:42px}.nav{justify-content:flex-start;flex-wrap:wrap;gap:4px}.nav a{font-size:14px;padding:7px 11px}.tiles b{font-size:24px}.tiles span{font-size:13px}.sk div{grid-template-columns:minmax(0,1fr);gap:2px}.impact{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.peel{grid-column:1/-1;grid-row:auto;min-height:330px}.dcard{padding:18px 12px}.dcard b{font-size:30px}}
+@media(max-width:640px){.bar{gap:8px}.bar>.logo{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctas{flex-wrap:nowrap;gap:10px}.ctas .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 14px;font-size:15px}.ctas .btn.ghost{padding:0 6px}.bar>.tgl,.bar>.btn{flex:none}.logo{font-size:19px;gap:10px}.logo i{width:40px;height:40px;font-size:16px}.bar>.btn{min-height:42px;padding:0 16px}.tgl{width:42px;height:42px}.nav{justify-content:flex-start;flex-wrap:wrap;gap:4px}.nav a{font-size:11px;padding:7px 10px}.tiles b{font-size:24px}.tiles span{font-size:13px}.sk div{grid-template-columns:minmax(0,1fr);gap:2px}.impact{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.peel{grid-column:1/-1;grid-row:auto;min-height:330px}.dcard{padding:18px 12px}.dcard b{font-size:30px}}
 @media(max-width:380px){.bar{gap:6px}.logo{font-size:17px;gap:8px}.logo i{width:36px;height:36px}.tgl{width:38px;height:38px}.bar>.btn{min-height:38px;padding:0 12px;font-size:14px}}
 </style>
 </head>
@@ -182,17 +178,13 @@ footer{padding-block:28px;font-size:14px;color:var(--soft)}
 <main>
 <section class="hero" id="top"><div class="glow"></div><div class="wrap hgrid">
   <div>
-    <h1>Hello, I'm<br>Rajath M S</h1>
+    <h1>I Build AI Apps That Talk, Reason and Ship</h1>
     <p class="lede">I'm an AI/ML engineering student at RV University, Bengaluru, building <mark>LLM-powered</mark> Python backends and <mark>conversational</mark> apps: structured LLM outputs, SQL-backed APIs, evals and Dockerized deploys.</p>
     <div class="ctas">
-      <a class="btn" href="#contact">Say Hello!</a>
+      <a class="btn" href="#contact">Get in touch →</a>
       <a class="btn ghost" href="#projects">See my projects →</a>
     </div>
-    <div class="tiles">
-      <div><b>2</b><span>Internships</span></div>
-      <div><b>5</b><span>Standout repos</span></div>
-      <div><b>2</b><span>Live apps</span></div>
-    </div>
+    <div class="trust"><div class="dots"><span>Py</span><span>AI</span><span>SQL</span><span>CI</span></div><span class="soft">Python · LLMs · SQL · Docker</span></div>
   </div>
   <div class="side">
     <div class="peel" id="peel" role="button" tabindex="0" aria-label="Project cards. Click, drag or press Enter to peel to the next project.">
@@ -224,6 +216,13 @@ footer{padding-block:28px;font-size:14px;color:var(--soft)}
 </div></section>
 
 <div class="strip"><div class="wrap"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>Hugging Face</span><span>SQL</span><span>Docker</span><span>Vercel</span></div></div>
+
+<section><div class="wrap impact">
+  <div><h2>Turning Ideas Into Working Software</h2></div>
+  <div><b>2</b><span>Internships</span></div>
+  <div><b>5</b><span>Standout GitHub repos, each with its own USP</span></div>
+  <div><b>5</b><span>Languages screened for emergencies</span></div>
+</div></section>
 
 <section id="build"><div class="wrap feat">
   <div>
